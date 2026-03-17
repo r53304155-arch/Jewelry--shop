@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elegance Jewels</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#f5f5f5}
+
+/* Header */
+header{
+background:#111;color:white;padding:10px;
+display:flex;justify-content:space-between;align-items:center;
+}
+
+.logo{color:gold;font-size:20px;font-weight:bold}
+
+.cart-btn{cursor:pointer}
+
+/* Products */
+.products{padding:20px}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;padding:10px;border-radius:10px;text-align:center;
+}
+
+.card img{width:100%;border-radius:10px}
+
+button{
+background:gold;border:none;padding:8px;border-radius:5px;cursor:pointer;
+}
+
+/* Cart */
+.cart{
+position:fixed;right:0;top:0;width:260px;height:100%;
+background:white;padding:10px;display:none;overflow:auto;
+box-shadow:-2px 0 5px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">💎 Elegance Jewels</div>
+<div class="cart-btn" onclick="toggleCart()">🛒 (<span id="count">0</span>)</div>
+</header>
+
+<div class="products">
+<h2>Our Collection</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Gold Ring</h3>
+<p>₹2,000</p>
+<button onclick="addCart('Gold Ring',2000)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Diamond Necklace</h3>
+<p>₹5,000</p>
+<button onclick="addCart('Diamond Necklace',5000)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/200">
+<h3>Bracelet</h3>
+<p>₹1,500</p>
+<button onclick="addCart('Bracelet',1500)">Add</button>
+</div>
+
+</div>
+</div>
+
+<!-- Cart -->
+<div class="cart" id="cart">
+<h3>Your Cart</h3>
+<div id="items"></div>
+
+<h4>Total: ₹<span id="total">0</span></h4>
+
+<button onclick="orderWhatsApp()" style="width:100%;margin-top:10px">
+Order on WhatsApp
+</button>
+</div>
+
+<script>
+let cart = [];
+
+function addCart(name, price){
+cart.push({name, price});
+updateCart();
+}
+
+function toggleCart(){
+let c=document.getElementById("cart");
+c.style.display = (c.style.display=="block")?"none":"block";
+}
+
+function updateCart(){
+let items=document.getElementById("items");
+let count=document.getElementById("count");
+let total=0;
+
+items.innerHTML="";
+
+cart.forEach((item,index)=>{
+total+=item.price;
+items.innerHTML+=`
+<p>
+${item.name} - ₹${item.price}
+<button onclick="removeItem(${index})">❌</button>
+</p>`;
+});
+
+document.getElementById("total").innerText=total;
+count.innerText=cart.length;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+/* WhatsApp Order */
+function orderWhatsApp(){
+let message="🛒 Order Details:%0A";
+
+cart.forEach(item=>{
+message += item.name + " - ₹" + item.price + "%0A";
+});
+
+message += "%0ATotal: ₹" + document.getElementById("total").innerText;
+
+/* IMPORTANT: Replace number below */
+let phone="91XXXXXXXXXX";
+
+window.open("https://wa.me/"+phone+"?text="+message);
+}
+</script>
+
+</body>
+</html>
